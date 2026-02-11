@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - EVOLVE</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب جديد - EVOLVE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="regestir.css">
+</head>
+<body>
+<a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Home</span>
+    </a>
+<br>
+<br>
+<br>
+<style>/* Top Home Button */
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px; /* Positioned left for English */
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 18px;
+            border-radius: 50px;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .back-home:hover {
+            background: var(--white);
+            transform: scale(1.05);
+            color: var(--primary-green);
+        }
+</style>
+
+<div   class="auth-container register-container">
+    <div class="auth-card register-card">
+        <div class="auth-header">
+            <div class="logo-section">
+            </div>
+            <h2>!Start Your Learning Journey Now</h2>
+            <p>Choose the account type that suits you</p>
+        </div>
+
+        <!-- User Type Selection -->
+        <div  class="user-type-selection" id="userTypeSelection">
+            <div class="type-card" data-type="student">
+                <div class="type-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Student</h3>
+                <p>Start learning and discover your path</p>
+                <button class="select-type-btn">Select</button>
+            </div>
+
+            <div  class="type-card" data-type="teacher">
+                <div class="type-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Teacher</h3>
+                <p>Share your expertise with others</p>
+                <button class="select-type-btn">Select</button>
+            </div>
+
+            <div class="type-card" data-type="parent">
+                <div class="type-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Parent</h3>
+                <p>Track your children's progress</p>
+                <button class="select-type-btn">Select</button>
+            </div>
+        </div>
+
+        <!-- Student Registration Form -->
+        <form class="auth-form register-form" id="studentForm" style="display: none;">
+            <div class="form-header">
+                <button type="button" class="back-btn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <h3><i class="fas fa-user-graduate"></i> Student Registration</h3>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="student-firstname">
+                        <i class="fas fa-user"></i>
+                        First Name
+                    </label>
+                    <input type="text" id="student-firstname" placeholder="Enter first name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-lastname">
+                        <i class="fas fa-user"></i>
+                        Last Name
+                    </label>
+                    <input type="text" id="student-lastname" placeholder="Enter last name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="student-email">
+                    <i class="fas fa-envelope"></i>
+                    Email Address
+                </label>
+                <input type="email" id="student-email" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="student-birthdate">
+                        <i class="fas fa-calendar"></i>
+                        Date of Birth
+                    </label>
+                    <input type="date" id="student-birthdate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="student-grade">
+                        <i class="fas fa-graduation-cap"></i>
+                        Academic Level
+                    </label>
+                    <select id="student-grade" required>
+                        <option value="">Choose level</option>
+                        <option value="primary">Primary School</option>
+                        <option value="middle">Middle School</option>
+                        <option value="secondary">High School</option>
+                        <option value="university">University</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="student-interests">
+                    <i class="fas fa-heart"></i>
+                    Preferred Fields
+                </label>
+                <div class="interests-tags">
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="interests" value="programming">
+                        <span>Programming</span>
+                    </label>
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="interests" value="design">
+                        <span>Design</span>
+                    </label>
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="interests" value="languages">
+                        <span>Languages</span>
+                    </label>
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="interests" value="science">
+                        <span>Science</span>
+                    </label>
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="interests" value="math">
+                        <span>Mathematics</span>
+                    </label>
+                    <label class="tag-checkbox">
+                        <input type="checkbox" name="interests" value="arts">
+                        <span>Arts</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="student-password">
+                    <i class="fas fa-lock"></i>
+                    Password
+                </label>
+                <div class="password-input">
+                    <input type="password" id="student-password" placeholder="••••••••" required>
+                    <button type="button" class="toggle-password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="student-confirm-password">
+                    <i class="fas fa-lock"></i>
+                    Confirm Password
+                </label>
+                <div class="password-input">
+                    <input type="password" id="student-confirm-password" placeholder="••••••••" required>
+                    <button type="button" class="toggle-password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <label class="checkbox-container">
+                <input type="checkbox" required>
+                <span class="checkmark"></span>
+                I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+            </label>
+
+            <button type="submit" class="btn-submit">
+                                                <i class="fas fa-arrow-right"></i>
+
+                <span>Create Account</span>
+            </button>
+        </form>
+
+        <!-- Teacher Registration Form -->
+        <form class="auth-form register-form" id="teacherForm" style="display: none;">
+            <div class="form-header">
+                <button type="button" class="back-btn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <h3><i class="fas fa-chalkboard-teacher"></i> Teacher Registration</h3>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="teacher-firstname">
+                        <i class="fas fa-user"></i>
+                        First Name
+                    </label>
+                    <input type="text" id="teacher-firstname" placeholder="Enter first name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="teacher-lastname">
+                        <i class="fas fa-user"></i>
+                        Last Name
+                    </label>
+                    <input type="text" id="teacher-lastname" placeholder="Enter last name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="teacher-email">
+                    <i class="fas fa-envelope"></i>
+                    Email Address
+                </label>
+                <input type="email" id="teacher-email" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="teacher-phone">
+                    <i class="fas fa-phone"></i>
+                    Phone Number
+                </label>
+                <input type="tel" id="teacher-phone" placeholder="+20 XXX XXX XXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label for="teacher-specialization">
+                    <i class="fas fa-book"></i>
+                    Specialization
+                </label>
+                <select id="teacher-specialization" required>
+                    <option value="">Choose specialization</option>
+                    <option value="programming">Programming & Technology</option>
+                    <option value="design">Design & Graphics</option>
+                    <option value="languages">Languages & Literature</option>
+                    <option value="science">Science</option>
+                    <option value="math">Mathematics</option>
+                    <option value="business">Business & Management</option>
+                    <option value="arts">Arts</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="teacher-experience">
+                    <i class="fas fa-briefcase"></i>
+                    Years of Experience
+                </label>
+                <select id="teacher-experience" required>
+                    <option value="">Choose experience</option>
+                    <option value="0-2">Less than 2 years</option>
+                    <option value="2-5">2-5 years</option>
+                    <option value="5-10">5-10 years</option>
+                    <option value="10+">More than 10 years</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="teacher-education">
+                    <i class="fas fa-graduation-cap"></i>
+                    Academic Qualification
+                </label>
+                <select id="teacher-education" required>
+                    <option value="">Choose qualification</option>
+                    <option value="bachelor">Bachelor's Degree</option>
+                    <option value="master">Master's Degree</option>
+                    <option value="phd">PhD</option>
+                    <option value="diploma">Diploma</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="teacher-bio">
+                    <i class="fas fa-info-circle"></i>
+                    About You
+                </label>
+                <textarea id="teacher-bio" rows="4" placeholder="Write a brief summary about your experience and skills..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="teacher-cv">
+                    <i class="fas fa-file-upload"></i>
+                    Upload CV (Optional)
+                </label>
+                <div class="file-upload">
+                    <input type="file" id="teacher-cv" accept=".pdf,.doc,.docx">
+                    <label for="teacher-cv" class="file-upload-label">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Select a file or drag it here</span>
+                    </label>
+                </div>
+            </div>
+
+            <label class="checkbox-container">
+                <input type="checkbox" required>
+                <span class="checkmark"></span>
+                I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+            </label>
+            <div class="form-group">
+    <label><i class="fas fa-lock"></i> Password</label>
+    <div class="password-input">
+        <input type="password" id="teacher-password" placeholder="••••••••" required>
+        <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+    </div>
+</div>
+
+<div class="form-group">
+    <label><i class="fas fa-lock"></i> Confirm Password</label>
+    <div class="password-input">
+        <input type="password" id="teacher-confirm-password" placeholder="••••••••" required>
+        <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+    </div>
+</div>
+            <button type="submit" class="btn-submit">
+                                <i class="fas fa-arrow-right"></i>
+
+                <span>Create Account</span>
+            </button>
+        </form>
+
+        <!-- Parent Registration Form -->
+        <form class="auth-form register-form" id="parentForm" style="display: none;">
+    <div class="form-header">
+        <button type="button" class="back-btn">
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        <h3><i class="fas fa-users"></i> Parent Registration</h3>
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-user"></i>
+        <span>Parent Information</span>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="parent-firstname"><i class="fas fa-user"></i> First Name</label>
+            <input type="text" id="parent-firstname" placeholder="Enter first name" required>
+        </div>
+        <div class="form-group">
+            <label for="parent-lastname"><i class="fas fa-user"></i> Last Name</label>
+            <input type="text" id="parent-lastname" placeholder="Enter last name" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="parent-email"><i class="fas fa-envelope"></i> Email Address</label>
+        <input type="email" id="parent-email" placeholder="example@email.com" required>
+    </div>
+
+    <div class="form-group">
+        <label for="parent-phone"><i class="fas fa-phone"></i> Phone Number</label>
+        <input type="tel" id="parent-phone" placeholder="+20 XXX XXX XXXX" required>
+    </div>
+
+    <div class="section-title">
+        <i class="fas fa-child"></i>
+        <span>Students Connection</span>
+    </div>
+
+    <div id="childrenContainer">
+        </div>
+
+    <button type="button" class="add-child-btn" id="addChildBtn">
+        <i class="fas fa-plus-circle"></i>
+        Add Another Student
+    </button>
+
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+    <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <div class="password-input">
+            <input type="password" id="parent-password" placeholder="••••••••" required>
+            <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-lock"></i> Confirm Password</label>
+        <div class="password-input">
+            <input type="password" id="parent-confirm-password" placeholder="••••••••" required>
+            <button type="button" class="toggle-password"><i class="fas fa-eye"></i></button>
+        </div>
+    </div>
+
+    <label class="checkbox-container">
+        <input type="checkbox" required>
+        <span class="checkmark"></span>
+        I agree to the <a href="#">Terms & Conditions</a>
+    </label>
+
+    <button type="submit" class="btn-submit">
+        <i class="fas fa-arrow-right"></i>
+        <span>Create Account</span>
+    </button>
+</form>
+
+        <p class="switch-form" id="switchToLogin">
+            Already have an account?  
+            <a href="sing.html">Login here</a>
+        </p>
+    </div>
+
+    <div class="illustration-content">
+        <h3>✨ Join the EVOLVE Family</h3>
+        <ul class="features-list">
+            <li><i class="fas fa-check-circle"></i> +20,000 Active students</li>
+            <li><i class="fas fa-check-circle"></i> +1000 Educational courses</li>
+            <li><i class="fas fa-check-circle"></i> Certified teachers</li>
+            <li><i class="fas fa-check-circle"></i> Accredited certificates</li>
+        </ul>
+    </div>
+</div>
+</div>
+
+
+
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script src="evolve-web-app.js"></script>
+
+
+
+<script src="register.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
